@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Notificaciones del Service y del Broadcast Receiver (permiso en tiempo de ejecución desde Android 13) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Service en primer plano para seguir las entregas aunque la app no esté visible -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Consultar si hay Wi-Fi (Broadcast Receiver de conectividad) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!-- Permiso propio que protege el Content Provider. «signature»: solo lo obtienen las apps
+         firmadas con el mismo certificado que PizzeriaApp (otras apps de la empresa). -->
+    <permission
+        android:name="com.example.pizzeriaapp.permission.LEER_PEDIDOS"
+        android:description="@string/permiso_leer_pedidos_descripcion"
+        android:label="@string/permiso_leer_pedidos"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="com.example.pizzeriaapp.permission.LEER_PEDIDOS" />
+
+    <!-- allowBackup desactivado: la app no respalda datos de clientes en la nube. -->
+    <application
+        android:name=".PizzeriaApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PizzeriaApp">
+
+        <!-- Pantalla principal: único punto de entrada desde el lanzador -->
+        <activity
+            android:name=".actividades.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Activities internas: exported=false, solo se abren con intents explícitos de la propia app -->
+        <activity
+            android:name=".actividades.PedidosActivity"
+            android:exported="false"
+            android:parentActivityName=".actividades.MainActivity" />
+        <activity
+            android:name=".actividades.FormularioPedidoActivity"
+            android:exported="false"
+            android:parentActivityName=".actividades.PedidosActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".actividades.ClientesActivity"
+            android:exported="false"
+            android:parentActivityName=".actividades.MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".actividades.RepartidoresActivity"
+            android:exported="false"
+            android:parentActivityName=".actividades.MainActivity" />
+        <activity
+            android:name=".actividades.ProductosActivity"
+            android:exported="false"
+            android:parentActivityName=".actividades.MainActivity" />
+
+        <!-- Detalle del pedido: exported=true porque recibe el enlace externo de confirmación
+             pizzeriaapp://pedido/{número} (intent filter con VIEW + BROWSABLE). -->
+        <activity
+            android:name=".actividades.DetallePedidoActivity"
+            android:exported="true"
+            android:parentActivityName=".actividades.PedidosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="pedido"
+                    android:scheme="pizzeriaapp" />
+            </intent-filter>
+        </activity>
+
+        <!-- Service iniciado de seguimiento de entregas. shortService: tarea breve en primer plano
+             (unos minutos como máximo), suficiente para simular el trayecto del repartidor. -->
+        <service
+            android:name=".componentes.SeguimientoPedidoService"
+            android:exported="false"
+            android:foregroundServiceType="shortService" />
+
+        <!-- Content Provider de pedidos: otras apps pueden leerlo solo con el permiso LEER_PEDIDOS -->
+        <provider
+            android:name=".componentes.PedidosProvider"
+            android:authorities="com.example.pizzeriaapp.pedidos"
+            android:exported="true"
+            android:readPermission="com.example.pizzeriaapp.permission.LEER_PEDIDOS" />
+
+        <!-- El Broadcast Receiver de conectividad se registra en código (PizzeriaApp.onCreate):
+             CONNECTIVITY_ACTION no se entrega a receptores declarados aquí desde Android 7. -->
+    </application>
+
+</manifest>

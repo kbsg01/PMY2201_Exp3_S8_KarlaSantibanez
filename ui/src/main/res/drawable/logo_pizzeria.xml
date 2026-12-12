@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo de la pizzería: una pizza vista desde arriba con un trozo separado. Vector propio. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <!-- Fondo circular -->
+    <path android:fillColor="#FFDEA0" android:pathData="M80,80m-78,0a78,78 0,1 1,156 0a78,78 0,1 1,-156 0" />
+    <!-- Borde de la masa -->
+    <path android:fillColor="#C8873A" android:pathData="M80,82m-58,0a58,58 0,1 1,116 0a58,58 0,1 1,-116 0" />
+    <!-- Salsa y queso -->
+    <path android:fillColor="#F5BF48" android:pathData="M80,82m-50,0a50,50 0,1 1,100 0a50,50 0,1 1,-100 0" />
+    <!-- Trozo que falta (corte) -->
+    <path android:fillColor="#FFDEA0" android:pathData="M80,82 L136,60 A60,60 0,0 1,138 96 Z" />
+    <!-- Pepperoni -->
+    <path android:fillColor="#B3261E" android:pathData="M58,62m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+    <path android:fillColor="#B3261E" android:pathData="M92,108m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+    <path android:fillColor="#B3261E" android:pathData="M56,104m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+    <path android:fillColor="#B3261E" android:pathData="M90,56m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0" />
+    <!-- Albahaca -->
+    <path android:fillColor="#3A6A2E" android:pathData="M74,82 q6,-10 14,-4 q-6,10 -14,4z" />
+    <path android:fillColor="#3A6A2E" android:pathData="M110,82 q6,-10 14,-4 q-6,10 -14,4z" />
+    <!-- Trozo separado -->
+    <path android:fillColor="#C8873A" android:pathData="M96,74 L150,52 A62,62 0,0 1,152 90 Z" />
+    <path android:fillColor="#F5BF48" android:pathData="M102,74 L146,57 A56,56 0,0 1,148 86 Z" />
+    <path android:fillColor="#B3261E" android:pathData="M132,72m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+</vector>

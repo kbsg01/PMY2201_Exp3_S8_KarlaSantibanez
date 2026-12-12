@@ -1,0 +1,112 @@
+<resources>
+    <string name="app_name">PizzeriaApp</string>
+    <string name="mensaje_bienvenida">Bienvenidos a la mejor pizzería de la ciudad</string>
+    <string name="descripcion_logo">Logo de la pizzería</string>
+
+    <!-- Resumen de la pantalla principal -->
+    <string name="titulo_resumen">Resumen del sistema</string>
+    <string name="etiqueta_total_clientes">Clientes registrados</string>
+    <string name="etiqueta_total_pedidos">Pedidos realizados</string>
+    <string name="etiqueta_ultimo_cliente">Último cliente registrado</string>
+    <string name="sin_clientes">Aún no hay clientes</string>
+    <string name="boton_generar_resumen">Actualizar resumen</string>
+    <string name="ultima_sincronizacion">Última sincronización por Wi-Fi: %1$s (%2$d pedidos)</string>
+    <string name="sin_sincronizacion">Los pedidos se sincronizan al conectarse a una red Wi-Fi.</string>
+
+    <!-- Botones de la pantalla principal (intents explícitos) -->
+    <string name="boton_pedidos">Pedidos</string>
+    <string name="boton_clientes">Clientes</string>
+    <string name="boton_repartidores">Repartidores</string>
+    <string name="boton_productos">Productos e inventario</string>
+    <string name="titulo_accesos">¿Qué quieres gestionar?</string>
+
+    <!-- Títulos de cada Activity -->
+    <string name="titulo_clientes">Gestión de clientes</string>
+    <string name="titulo_productos">Productos</string>
+    <string name="titulo_pedidos">Pedidos</string>
+    <string name="titulo_nuevo_pedido">Nuevo pedido</string>
+    <string name="titulo_detalle_pedido">Pedido N° %1$d</string>
+    <string name="titulo_pedido_desconocido">Detalle del pedido</string>
+    <string name="titulo_repartidores">Repartidores</string>
+    <string name="accion_volver">Volver</string>
+
+    <!-- Formulario de clientes -->
+    <string name="titulo_registrar_cliente">Registrar cliente</string>
+    <string name="campo_nombre">Nombre</string>
+    <string name="campo_telefono">Teléfono</string>
+    <string name="campo_correo">Correo electrónico</string>
+    <string name="boton_registrar_cliente">Registrar cliente</string>
+    <string name="titulo_clientes_registrados">Clientes registrados (%1$d)</string>
+    <string name="etiqueta_pedidos_cliente">%1$d pedido(s)</string>
+
+    <!-- Formulario de pedidos -->
+    <string name="etiqueta_elige_cliente">Cliente</string>
+    <string name="etiqueta_productos">Productos</string>
+    <string name="etiqueta_total_estimado">Total estimado (con descuentos e IVA)</string>
+    <string name="campo_direccion">Dirección de entrega</string>
+    <string name="ayuda_direccion">Calle y número, por ejemplo «Av. Matta 1250»</string>
+    <string name="campo_notas">Notas para la cocina o el repartidor (opcional)</string>
+    <string name="contador_caracteres">%1$d / %2$d</string>
+    <string name="boton_confirmar_pedido">Confirmar pedido</string>
+    <string name="aviso_sin_productos">Agrega al menos un producto para confirmar.</string>
+    <string name="accion_restar">Quitar una unidad de %1$s</string>
+    <string name="accion_sumar">Agregar una unidad de %1$s</string>
+
+    <!-- Lista y detalle de pedidos -->
+    <string name="sin_pedidos">Todavía no se registran pedidos. Usa «Nuevo pedido» para crear el primero.</string>
+    <string name="boton_nuevo_pedido">Nuevo pedido</string>
+    <string name="boton_actualizar_estado">Pasar a «%1$s»</string>
+    <string name="boton_cancelar">Cancelar</string>
+    <string name="boton_compartir">Compartir</string>
+    <string name="boton_ver_detalle">Ver detalle</string>
+    <string name="accion_compartir_resumen">Compartir resumen de pedidos</string>
+    <string name="elegir_app_compartir">Compartir con…</string>
+    <string name="etiqueta_numero_pedido">Pedido N° %1$d</string>
+    <string name="etiqueta_estado">Estado: %1$s</string>
+    <string name="etiqueta_total">Total: %1$s</string>
+    <string name="etiqueta_direccion">Entrega en: %1$s</string>
+    <string name="etiqueta_repartidor">Repartidor: %1$s</string>
+    <string name="etiqueta_notas">Notas: %1$s</string>
+    <string name="etiqueta_fecha">Fecha: %1$s</string>
+    <string name="pedido_no_encontrado">No existe el pedido solicitado.</string>
+    <string name="titulo_confirmacion_externa">Abierto desde un enlace</string>
+    <string name="texto_confirmacion_externa">Si el pedido ya llegó, confirma la entrega aquí.</string>
+    <string name="boton_confirmar_entrega">Confirmar entrega</string>
+    <string name="sin_app_para_compartir">No hay aplicaciones para compartir en este dispositivo.</string>
+
+    <!-- Repartidores -->
+    <string name="repartidor_disponible">Disponible</string>
+    <string name="repartidor_ocupado">En reparto</string>
+    <string name="repartidor_lleva_pedido">Lleva el pedido N° %1$d</string>
+    <string name="repartidor_distancia">A %1$s de la pizzería</string>
+    <string name="boton_llamar">Llamar</string>
+    <string name="accion_llamar">Llamar a %1$s</string>
+    <string name="sin_app_telefono">No hay una aplicación de teléfono disponible.</string>
+
+    <!-- Productos -->
+    <string name="titulo_menu">Menú</string>
+    <string name="titulo_inventario">Inventario de ingredientes</string>
+    <string name="inventario_vacio">Cargando inventario…</string>
+    <string name="etiqueta_unidades">%1$d unidades</string>
+
+    <!-- Notificaciones -->
+    <string name="canal_pedidos">Seguimiento de pedidos</string>
+    <string name="canal_pedidos_descripcion">Avisa cuando un pedido sale a reparto y cuando llega.</string>
+    <string name="canal_servicio">Servicio de seguimiento</string>
+    <string name="canal_servicio_descripcion">Indica que la app está siguiendo entregas en segundo plano.</string>
+    <string name="canal_conectividad">Conectividad</string>
+    <string name="canal_conectividad_descripcion">Avisa al conectarse a Wi-Fi y sincronizar los pedidos.</string>
+    <string name="notif_servicio_titulo">Siguiendo entregas</string>
+    <string name="notif_servicio_texto">%1$d pedido(s) en camino</string>
+    <string name="notif_en_camino_titulo">Pedido N° %1$d en camino</string>
+    <string name="notif_en_camino_texto">%1$s lleva el pedido de %2$s.</string>
+    <string name="notif_llego_titulo">Pedido N° %1$d entregado</string>
+    <string name="notif_llego_texto">El pedido de %1$s llegó a destino.</string>
+    <string name="notif_wifi_titulo">Conectado a Wi-Fi</string>
+    <string name="notif_wifi_texto">Se sincronizaron %1$d pedido(s) con el servidor central.</string>
+    <string name="permiso_notificaciones_negado">Sin permiso de notificaciones no verás el avance de los pedidos.</string>
+
+    <!-- Permiso propio del Content Provider -->
+    <string name="permiso_leer_pedidos">Leer pedidos de PizzeriaApp</string>
+    <string name="permiso_leer_pedidos_descripcion">Permite consultar los pedidos registrados en PizzeriaApp.</string>
+</resources>
