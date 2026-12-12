@@ -1,0 +1,145 @@
+Resultado de las pruebas · PizzeriaApp semana 8
+Ejecutado el 09-12-2026 con:
+  gradlew :utilidades:test :datos:test :ui:testDebugUnitTest :ui:connectedDebugAndroidTest
+
+== JVM (gradlew test): 45/45 pruebas OK
+  actividades.EnlacePedidoTest
+    [OK] leeElNumeroDeUnEnlaceValido (0.02 s)
+    [OK] rechazaEnlacesConOtraFormaOValoresFueraDeRango (0.02 s)
+  componentes.DetectorWifiTest
+    [OK] avisaSoloAlPasarDeSinWifiAConWifi (0.00 s)
+    [OK] siLaAppPartioConWifiNoAvisaHastaReconectarse (0.00 s)
+    [OK] sinEstadoInicialElPrimerWifiSiAvisa (0.00 s)
+  datos.LogicaPizzeriaTest
+    [OK] anotacionPromocionableSeLeePorReflection (0.00 s)
+    [OK] asignacionDeRepartidorYNotificacion (0.07 s)
+    [OK] descuentoPorCantidadConMasDeTresPizzas (0.04 s)
+    [OK] igualdadYSobrecargaDeOperadores (0.01 s)
+    [OK] inventarioRechazaPedidoSinIngredientes (0.02 s)
+    [OK] totalesDelPedidoDeEjemplo (0.00 s)
+    [OK] validacionesDeContactoYCantidad (0.00 s)
+  datos.RepositoriosLocalesTest
+    [OK] armadoYTotalEstimadoSonLogicaPura (0.01 s)
+    [OK] cicloDeEstadosConRepartidorAsignadoYLiberado (0.01 s)
+    [OK] rechazaClientesInvalidosODuplicados (0.00 s)
+    [OK] rechazaDatosDeEntregaInvalidos (0.00 s)
+    [OK] rechazaPedidosSinProductosOSinStock (0.09 s)
+    [OK] registrosConcurrentesNoSePierden (0.02 s)
+    [OK] resumenInicialYActualizacionDinamica (0.01 s)
+    [OK] sinRepartidoresDisponiblesElPedidoNoSaleAReparto (0.01 s)
+    [OK] soloSeCancelaAntesDeSalirAReparto (0.01 s)
+  utilidades.UtilidadesTest
+    [OK] erroresDeClienteListaCadaCampoInvalido (0.02 s)
+    [OK] formateaPesosChilenos (0.01 s)
+    [OK] intentarConvierteExcepcionesEnError (0.05 s)
+    [OK] normalizaTelefonosChilenos (0.00 s)
+    [OK] validaLaDireccionDeEntregaYLasNotas (0.03 s)
+    [OK] validaNombres (0.00 s)
+  viewmodel.ConsultaViewModelTest
+    [OK] preparaElMenuYElInventarioParaMostrarse (0.20 s)
+  viewmodel.IntegracionModeloViewModelTest
+    [OK] flujoCompletoDeUnPedidoEntreActivities (0.13 s)
+    [OK] losErroresDeValidacionDelModeloLleganAlFormulario (0.01 s)
+  viewmodel.MainViewModelTest
+    [OK] actualizarResumenIncluyeLoRegistradoEnOtrasActivities (0.01 s)
+    [OK] alIniciarMuestraProgresoYLuegoElResumen (0.02 s)
+  viewmodel.PedidosViewModelTest
+    [OK] actualizarHastaEnCaminoPideIniciarElServiceYRefrescaLaLista (0.01 s)
+    [OK] antesDeCargarLaListaEsNullYLuegoMuestraLosMasRecientesPrimero (0.01 s)
+    [OK] cancelarUnPedidoEnCaminoMuestraElErrorDelModelo (0.01 s)
+    [OK] elDetalleSeActualizaCuandoOtroComponenteCambiaElPedido (0.02 s)
+    [OK] elTextoParaCompartirIncluyeLosDatosDelPedido (0.01 s)
+    [OK] unPedidoInexistenteSeInformaComoNoEncontrado (0.01 s)
+  viewmodel.RegistroViewModelTest
+    [OK] cargarPublicaClientesConElMasRecientePrimero (0.01 s)
+    [OK] confirmarSinDireccionMuestraElErrorYNoRegistra (0.01 s)
+    [OK] elBorradorCalculaElTotalYRegistraElPedidoConSuDireccion (0.01 s)
+    [OK] laDireccionSeValidaEnTiempoRealSoloDespuesDeTocarla (0.01 s)
+    [OK] registrarClienteLimpiaElFormularioYActualizaLaLista (0.01 s)
+    [OK] unErrorDelModeloSeMuestraComoAvisoDelFormulario (0.01 s)
+  viewmodel.RepartidoresViewModelTest
+    [OK] listaDelMasCercanoAlMasLejanoConElPedidoQueLleva (0.02 s)
+
+== Medium Phone 1080x2400, Android 17: 31/31 pruebas OK
+  AdaptabilidadTest
+    [OK] elContenidoNoSuperaElAnchoMaximoEnPantallasGrandes (3.43 s)
+    [OK] enTabletLosBotonesQuedanEnUnaSegundaColumna (1.83 s)
+    [OK] enTelefonoLosBotonesQuedanDebajoDelLogo (4.56 s)
+  ComponentesSegundoPlanoTest
+    [OK] alConectarseSeSincronizanLosPedidosYSeNotifica (0.08 s)
+    [OK] elReceptorSincronizaYAvisaSoloAlConectarseAWifi (0.31 s)
+    [OK] elServiceNotificaEnCaminoYLuegoEntregadoAunqueLaActivitySeCierre (4.35 s)
+    [OK] losCanalesDeNotificacionEstanCreados (0.01 s)
+    [OK] seguirEntregaNoRepiteUnPedidoQueYaSeConfirmo (0.26 s)
+  DetallePedidoTest
+    [OK] abiertoConIntentExplicitoMuestraElDetalleSinConfirmacion (1.89 s)
+    [OK] elEnlaceExternoPermiteConfirmarLaEntrega (3.13 s)
+    [OK] elSistemaResuelveElEnlaceHaciaElDetalle (0.23 s)
+    [OK] unEnlaceInvalidoNoAbreNingunPedido (3.97 s)
+  FormularioPedidoTest
+    [OK] confirmarConDireccionInvalidaNoCierraElFormulario (3.08 s)
+    [OK] confirmarDevuelveElNumeroDelPedidoALaActivityQueLoAbrio (48.00 s)
+    [OK] laDireccionSeValidaMientrasSeEscribe (3.36 s)
+  PantallaPrincipalTest
+    [OK] actualizarResumenMuestraLaNotificacionDeProgreso (3.34 s)
+    [OK] cadaBotonAbreSuActivityConUnIntentExplicito (2.60 s)
+    [OK] muestraLogoResumenYBotones (2.03 s)
+  PedidosActivityTest
+    [OK] actualizarYCancelarCambianElEstadoEnLaLista (3.58 s)
+    [OK] alSalirARepartoElServiceEntregaElPedidoEnSegundoPlano (5.51 s)
+    [OK] cadaTarjetaMuestraTituloDescripcionYAcciones (2.40 s)
+    [OK] compartirUsaUnIntentImplicitoConElSelectorDeApps (2.86 s)
+    [OK] laListaEsDesplazableConMuchosPedidos (6.51 s)
+    [OK] nuevoPedidoYVerDetalleUsanIntentsExplicitos (2.63 s)
+  PedidosProviderTest
+    [OK] avisaAQuienObservaCuandoCambiaUnPedido (0.01 s)
+    [OK] consultaUnPedidoPorSuUriYFiltraPorEstado (0.03 s)
+    [OK] esDeSoloLecturaYRechazaConsultasFueraDelContrato (0.01 s)
+    [OK] estaProtegidoConUnPermisoDeFirma (0.03 s)
+    [OK] informaLosTiposMime (0.01 s)
+    [OK] listaTodosLosPedidosConLasColumnasDelContrato (0.03 s)
+  RepartidoresActivityTest
+    [OK] muestraQuienLlevaCadaPedidoYPermiteLlamar (2.73 s)
+
+== Medium Tablet 2560x1600, Android 17: 31/31 pruebas OK
+  AdaptabilidadTest
+    [OK] elContenidoNoSuperaElAnchoMaximoEnPantallasGrandes (1.91 s)
+    [OK] enTabletLosBotonesQuedanEnUnaSegundaColumna (2.05 s)
+    [OK] enTelefonoLosBotonesQuedanDebajoDelLogo (3.49 s)
+  ComponentesSegundoPlanoTest
+    [OK] alConectarseSeSincronizanLosPedidosYSeNotifica (0.09 s)
+    [OK] elReceptorSincronizaYAvisaSoloAlConectarseAWifi (0.32 s)
+    [OK] elServiceNotificaEnCaminoYLuegoEntregadoAunqueLaActivitySeCierre (4.74 s)
+    [OK] losCanalesDeNotificacionEstanCreados (0.01 s)
+    [OK] seguirEntregaNoRepiteUnPedidoQueYaSeConfirmo (0.24 s)
+  DetallePedidoTest
+    [OK] abiertoConIntentExplicitoMuestraElDetalleSinConfirmacion (2.10 s)
+    [OK] elEnlaceExternoPermiteConfirmarLaEntrega (3.29 s)
+    [OK] elSistemaResuelveElEnlaceHaciaElDetalle (0.23 s)
+    [OK] unEnlaceInvalidoNoAbreNingunPedido (3.87 s)
+  FormularioPedidoTest
+    [OK] confirmarConDireccionInvalidaNoCierraElFormulario (4.70 s)
+    [OK] confirmarDevuelveElNumeroDelPedidoALaActivityQueLoAbrio (47.99 s)
+    [OK] laDireccionSeValidaMientrasSeEscribe (3.50 s)
+  PantallaPrincipalTest
+    [OK] actualizarResumenMuestraLaNotificacionDeProgreso (3.02 s)
+    [OK] cadaBotonAbreSuActivityConUnIntentExplicito (2.53 s)
+    [OK] muestraLogoResumenYBotones (2.14 s)
+  PedidosActivityTest
+    [OK] actualizarYCancelarCambianElEstadoEnLaLista (3.35 s)
+    [OK] alSalirARepartoElServiceEntregaElPedidoEnSegundoPlano (5.42 s)
+    [OK] cadaTarjetaMuestraTituloDescripcionYAcciones (2.42 s)
+    [OK] compartirUsaUnIntentImplicitoConElSelectorDeApps (2.97 s)
+    [OK] laListaEsDesplazableConMuchosPedidos (5.93 s)
+    [OK] nuevoPedidoYVerDetalleUsanIntentsExplicitos (2.54 s)
+  PedidosProviderTest
+    [OK] avisaAQuienObservaCuandoCambiaUnPedido (0.01 s)
+    [OK] consultaUnPedidoPorSuUriYFiltraPorEstado (0.01 s)
+    [OK] esDeSoloLecturaYRechazaConsultasFueraDelContrato (0.03 s)
+    [OK] estaProtegidoConUnPermisoDeFirma (0.01 s)
+    [OK] informaLosTiposMime (0.00 s)
+    [OK] listaTodosLosPedidosConLasColumnasDelContrato (0.03 s)
+  RepartidoresActivityTest
+    [OK] muestraQuienLlevaCadaPedidoYPermiteLlamar (2.38 s)
+
+TOTAL: 107/107 pruebas OK (45 JVM + 31 instrumentadas en cada dispositivo)

@@ -1,0 +1,43 @@
+Prueba del permiso del Content Provider (Medium Phone, Android 17).
+El usuario shell (uid 2000) no tiene el permiso de firma LEER_PEDIDOS, por eso Android rechaza la consulta.
+La propia app (misma firma) sí lo tiene: granted=true al final del dumpsys.
+
+> adb shell content query --uri content://com.example.pizzeriaapp.pedidos/pedidos
+ 
+java.lang.SecurityException: Permission Denial: reading com.example.pizzeriaapp.componentes.PedidosProvider uri 
+content://com.example.pizzeriaapp.pedidos/pedidos from pid=27094, uid=2000 requires 
+com.example.pizzeriaapp.permission.LEER_PEDIDOS, or grantUriPermission()
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3392)
+	at android.os.Parcel.createException(Parcel.java:3376)
+	at android.os.Parcel.readException(Parcel.java:3359)
+	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:225)
+	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:177)
+	at android.content.ContentProviderProxy.query(ContentProviderNative.java:497)
+	at com.android.commands.content.Content$QueryCommand.onExecute(Content.java:661)
+	at com.android.commands.content.Content$Command.execute(Content.java:522)
+	at com.android.commands.content.Content.main(Content.java:735)
+	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+
+> adb shell dumpsys package com.example.pizzeriaapp (permiso y provider)
+
+  Permission [com.example.pizzeriaapp.permission.LEER_PEDIDOS] (a72bd38):
+    perm=PermissionInfo{9d1d111 com.example.pizzeriaapp.permission.LEER_PEDIDOS}
+Registered ContentProviders:
+  com.example.pizzeriaapp/androidx.startup.InitializationProvider:
+    Provider{2f6276 com.example.pizzeriaapp/androidx.startup.InitializationProvider}
+  com.example.pizzeriaapp/.componentes.PedidosProvider:
+    Provider{1711077 com.example.pizzeriaapp/.componentes.PedidosProvider}
+ContentProvider Authorities:
+    Provider{2f6276 com.example.pizzeriaapp/androidx.startup.InitializationProvider}
+  [com.example.pizzeriaapp.pedidos]:
+    Provider{1711077 com.example.pizzeriaapp/.componentes.PedidosProvider}
+      com.example.pizzeriaapp.permission.LEER_PEDIDOS: prot=signature
+      com.example.pizzeriaapp.permission.LEER_PEDIDOS
+      com.example.pizzeriaapp.permission.LEER_PEDIDOS: granted=true
+      [com.android.dynsystem,com.android.localtransport,com.android.keychain,com.android.inputdevices,com.android.locat
+ion.fused,com.android.settings,com.android.DeviceAsWebcam,com.android.server.telecom,android,com.android.emulator.multi
+display,com.android.providers.settings]:
+
+
+

@@ -1,0 +1,40 @@
+Resultado de pruebas · PizzeriaApp · Semana 7 (03-12-2026)
+JDK 21 · Gradle 8.9 · Android 17 (API 37)
+Comando: gradlew test :ui:connectedDebugAndroidTest -> BUILD SUCCESSFUL
+
+1) Pruebas instrumentadas (Vista + ViewModels + Modelo reales) · InteraccionAppTest
+   Teléfono  Medium_Phone  (AVD) 1080 x 2400, 420 dpi ... 10 pruebas · 0 fallas · 0 omitidas
+   Tablet    Medium_Tablet (AVD) 2560 x 1600, 320 dpi ... 10 pruebas · 0 fallas · 0 omitidas
+   - pantallaPrincipalApareceConElResumen
+   - menuDesplegableMuestraLasCuatroOpciones
+   - menuNavegaAClientesConFadeYProgreso
+   - accesoRapidoYBotonAtrasVuelvenAlInicio
+   - generarResumenMuestraMensajePersonalizado
+   - registrarPedidoDesdeElMenuActualizaElResumen
+   - clienteRegistradoApareceEnPedidosYEnElResumen ............ nueva S7
+   - erroresDeValidacionSeMuestranYElFormularioConservaLoEscrito  nueva S7
+   - productosMuestraElInventarioDescontadoDespuesDeUnPedido .... nueva S7
+   - contenidoNoSuperaElAnchoMaximoEnPantallasGrandes .......... nueva S7 (ajuste tablet)
+
+2) Pruebas unitarias de ViewModels en la JVM (módulo ui, repositorios falsos) · 10 pruebas · 0 fallas
+   MainViewModelTest (3)
+   - alIniciarMuestraProgresoYLuegoElResumen
+   - volverAlInicioRecalculaElResumen
+   - navegarALaMismaPantallaNoRecarga
+   RegistroViewModelTest (4)
+   - cargarPublicaClientesConElMasRecientePrimero
+   - registrarClienteLimpiaElFormularioYActualizaLaLista
+   - elBorradorCalculaElTotalYRegistraElPedido
+   - unErrorDelModeloSeMuestraComoAvisoDelFormulario
+   ConsultaViewModelTest (1)
+   - preparaElMenuYElInventarioParaMostrarse
+   IntegracionModeloViewModelTest (2) · ViewModels con los repositorios locales reales
+   - loRegistradoEnRegistroSeReflejaEnInicioYConsulta
+   - losErroresDeValidacionDelModeloLleganAlFormulario
+
+3) Pruebas unitarias del Modelo y utilidades (JVM) · 17 pruebas · 0 fallas
+   LogicaPizzeriaTest ........ 7
+   RepositoriosLocalesTest ... 5 (reemplaza a RepositorioPizzeriaTest de la semana 6)
+   UtilidadesTest ............ 5
+
+Total: 37 pruebas por ejecución (27 JVM + 10 instrumentadas), todas aprobadas en ambos dispositivos.
